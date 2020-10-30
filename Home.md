@@ -13,6 +13,9 @@ The project designs and implements user space filesystem on top of a container i
 * Integrated with existing CNCF project dragonfly to support image distribution in large clusters
 * Different container image storage backends are supported
 
+## Understanding Dragonfly image-service (Nydus)
+* Our talk on Open Infra Summit 2020: [Toward Next Generation Container Image](https://drive.google.com/file/d/1LRfLUkNxShxxWU7SKjc_50U0N9ZnGIdV/view)
+
 ## Getting Started
 (WIP)
 
