@@ -4,11 +4,11 @@
 
 ### Q: Where can I find documentation?
 
-You could find them in: https://github.com/dragonflyoss/image-service/tree/master/docs
+A: You could find them in: https://github.com/dragonflyoss/image-service/tree/master/docs
 
 ### Q: How to sync nydus images between different registries?
 
-You could using nerdctl to sync nydus images with `--unpack false`
+A: You could using nerdctl to sync nydus images with `--unpack false`
 
 ```
 nerdctl pull --unpack false tomcat:latestnydusv6
@@ -17,26 +17,28 @@ nerdctl push --allow-nondistributable-artifacts   ghcr.io/username/tomcat:latest
 ```
 ### Q: Can't run the image built by nydus `>= v2.2.x` in nydus `<=v2.1.3`
 
-Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
+A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
 
 ## Troubleshooting
 
 ### Q: Can't start nydus pod in K8s. Error: `failed to get reader from content store: content digest sha256:*** not found`
 
-You could try to set `discard_unpapcked_layers = false` in `/etc/containerd/config.toml`
+A: In some environments, the containerd will discard unpacked layers in the content store. So when the pause container is started, it is found that the snapshotter is nydus and needs to be unpacked again, but the data cannot be found in the content store.
+
+1. You could try to set `discard_unpapcked_layers = false` in `/etc/containerd/config.toml`
 
 ``` toml
 [plugins."io.containerd.grpc.v1.cri".containerd]
   discard_unpacked_layers = false
 ```
 
-Or please refer to the following documents to deploy pods in k8s: https://github.com/containerd/nydus-snapshotter/blob/main/docs/run_nydus_in_kubernetes.md
+2. Or please refer to the following documents to deploy pods in k8s: https://github.com/containerd/nydus-snapshotter/blob/main/docs/run_nydus_in_kubernetes.md
 
 ### Q: Can't start nydus image. Error: `failed to get stream processor for application/vnd.oci.image.layer.nydus.blob.v1: no processor for media-type: unknown`
 
-Nydus-snapshotter is not selected by containerd, causing the nydus image to fail to be parsed.
+A: Nydus-snapshotter is not selected by containerd, causing the nydus image to fail to be parsed.
 
-You could try to configure `[proxy_plugins]` in `/etc/containerd/config.toml`
+1. You could try to configure `[proxy_plugins]` in `/etc/containerd/config.toml`
 
 ``` toml
 [proxy_plugins]
@@ -45,10 +47,17 @@ You could try to configure `[proxy_plugins]` in `/etc/containerd/config.toml`
     address = "/run/containerd-nydus/containerd-nydus-grpc.sock"
 ```
 
-If you wish to switch containerd's default snapshotter to nydus, you can also configure `[plugins."io.containerd.grpc.v1.cri".containerd]` in `/etc/containerd/config.toml`
+2. If you wish to switch containerd's default snapshotter to nydus, you can also configure `[plugins."io.containerd.grpc.v1.cri".containerd]` in `/etc/containerd/config.toml`
 
 ``` toml
 [plugins."io.containerd.grpc.v1.cri".containerd]
    snapshotter = "nydus"
    disable_snapshot_annotations = false
 ```
+
+### Q: Can't pull nydus image from the registry. Error: `temporarily failed to get blob.meta, Input/output error (os error 5)`
+
+A: There may be a problem with the network accessing the registry.
+
+1. Please check whether the firewall has opened access to the registry. In addition to the registry, the object storage service (AWS S3 / Alibaba OSS) associated with it may also need to allow access.
+2. Please check that the authentication to the registry is configured correctly. Try `docker login your.registry.com` or `nerdctl login your.registry.com`
