@@ -27,6 +27,6 @@ You could try to set `discard_unpapcked_layers = false` in `/etc/containerd/conf
 
 Or please refer to the following documents to deploy pods in k8s: https://github.com/containerd/nydus-snapshotter/blob/main/docs/run_nydus_in_kubernetes.md
 
-### Q: Can't run the image built by nydus `>= v2.2.x` in `nydus <=v2.1.3`
+### Q: Can't run the image built by nydus `>= v2.2.x` in nydus `<=v2.1.3`
 
-Try `nydus >= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using `nydus-image >= 2.2`, strongly recommend all users to upgrade.
+Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
