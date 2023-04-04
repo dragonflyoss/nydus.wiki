@@ -34,6 +34,18 @@ A: In some environments, the containerd will discard unpacked layers in the cont
 
 2. Or please refer to the following documents to deploy pods in k8s: https://github.com/containerd/nydus-snapshotter/blob/main/docs/run_nydus_in_kubernetes.md
 
+### Q: Can't start nydus pod in K8s. Error: `failed to find image ref of snapshot`
+
+A: Containerd CRI config `disable_snapshot_annotations` is not set to false. `disable_snapshot_annotations` disables to pass additional annotations (image related information) to snapshotters. These annotations are required by nydus snapshotter.
+
+1. You could configure `disable_snapshot_annotations = false` in `/etc/containerd/config.toml`
+
+``` toml
+[plugins."io.containerd.grpc.v1.cri".containerd]
+   snapshotter = "nydus"
+   disable_snapshot_annotations = false
+```
+
 ### Q: Can't start nydus image. Error: `failed to get stream processor for application/vnd.oci.image.layer.nydus.blob.v1: no processor for media-type: unknown`
 
 A: Nydus-snapshotter is not selected by containerd, causing the nydus image to fail to be parsed.
