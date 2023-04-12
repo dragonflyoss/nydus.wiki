@@ -73,3 +73,7 @@ A: There may be a problem with the network accessing the registry.
 
 1. Please check whether the firewall has opened access to the registry. In addition to the registry, the object storage service (AWS S3 / Alibaba OSS) associated with it may also need to allow access.
 2. Please check that the authentication to the registry is configured correctly. Try `docker login your.registry.com` or `nerdctl login your.registry.com`
+
+### Q: Can't start nydus image. Error: `"invalid super flags 1b4"` or `Mount(MountFilesystem(Other("Rafs(FillSuperblock(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" }))")))`
+
+A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
