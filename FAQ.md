@@ -81,3 +81,5 @@ A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the im
 ### Q: FATA[0000] run pod sandbox: rpc error: code = NotFound desc = failed to create containerd container: failed to create snapshot: missing parent "k8s.io/2/sha256:ba0dae6243cc9fa2890df40a625721fdbea5c94ca6da897acdd814d710149770" bucket: not found
 
 Try `ctr -n k8s.io content fetch $pause-image-name`, the `$pause-image-name` is the k8s pause image you are using.
+
+This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter.
