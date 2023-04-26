@@ -77,3 +77,7 @@ A: There may be a problem with the network accessing the registry.
 ### Q: Can't start nydus image. Error: `"invalid super flags 1b4"` or `Mount(MountFilesystem(Other("Rafs(FillSuperblock(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" }))")))`
 
 A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
+
+### Q: FATA[0000] run pod sandbox: rpc error: code = NotFound desc = failed to create containerd container: failed to create snapshot: missing parent "k8s.io/2/sha256:ba0dae6243cc9fa2890df40a625721fdbea5c94ca6da897acdd814d710149770" bucket: not found
+
+Try `ctr -n k8s.io content fetch $pause-image-name`, the `$pause-image-name` is the k8s pause image you are using.
