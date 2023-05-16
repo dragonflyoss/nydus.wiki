@@ -83,3 +83,15 @@ A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the im
 A: Try `ctr -n k8s.io content fetch $pause-image-name`, the `$pause-image-name` is the k8s pause image you are using.
 
 This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter.
+
+### Q: Can't start nydus image. Error: `transport: Error while dialing dial unix /run/containerd-nydus/containerd-nydus-grpc.sock: connect: connection refused`
+
+A: Nydus snapshotter (containerd-nydus-grpc) is not running, consider starting it.
+
+Or the socket running by nydus-snapshotter is different from the containerd configuration, and needs to be modified to the same.
+
+### Q: Can't start nydus snapshotter container by helm/docker. Error: `transport: Error while dialing dial unix /run/containerd-nydus/containerd-nydus-grpc.sock: connect: connection refused`
+
+A: Please remove nydus snapshotter configuration from `[plugins."io.containerd.grpc.v1.cri".containerd]` in `/etc/containerd/config.toml`.
+
+You have already configured nydus in containerd, but the snapshotter itself needs to be started in the overlay, because it cannot depend on itself circularly.
