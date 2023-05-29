@@ -19,6 +19,10 @@ nerdctl push --allow-nondistributable-artifacts   ghcr.io/username/tomcat:latest
 
 A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
 
+### Q: How to migrate the root dir of nydus shanpshotter?
+
+A: Please refer to: https://github.com/containerd/nydus-snapshotter/issues/488
+
 ## Troubleshooting
 
 ### Q: Can't start nydus pod in K8s. Error: `failed to get reader from content store: content digest sha256:*** not found`
