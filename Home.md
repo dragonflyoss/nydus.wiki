@@ -1,7 +1,7 @@
 Welcome to the nydus wiki!
 
 ## FAQ
-https://github.com/dragonflyoss/image-service/wiki/FAQ
+https://github.com/dragonflyoss/nydus/wiki/FAQ
 
 ## Website
 https://nydus.dev/
