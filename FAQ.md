@@ -4,7 +4,7 @@
 
 ### Q: Where can I find documentation?
 
-A: You could find them in: https://github.com/dragonflyoss/image-service/tree/master/docs
+A: You could find them in: https://github.com/dragonflyoss/nydus/tree/master/docs
 
 ### Q: How to sync nydus images between different registries?
 
