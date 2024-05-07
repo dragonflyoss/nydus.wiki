@@ -99,3 +99,7 @@ Or the socket running by nydus-snapshotter is different from the containerd conf
 A: Please remove nydus snapshotter configuration from `[plugins."io.containerd.grpc.v1.cri".containerd]` in `/etc/containerd/config.toml`.
 
 You have already configured nydus in containerd, but the snapshotter itself needs to be started in the overlay, because it cannot depend on itself circularly.
+
+### Q: Kubelet throws errors: Failed to get the info of the filesystem with mountpoint" err="failed to get device for dir "/var/lib/containerd/io.containerd.snapshotter.v1.nydus": stat failed on /var/lib/containerd/io.containerd.snapshotter.v1.nydus with error: no such file or directory" mountpoint="/var/lib/containerd/io.containerd.snapshotter.v1.nydus"
+
+A: See https://github.com/containerd/containerd/issues/10095, the recommend workaround: `ln -s /var/lib/containerd-nydus /var/lib/containerd/io.containerd.snapshotter.v1.nydus`.
