@@ -25,6 +25,10 @@ A: Please refer to: https://github.com/containerd/nydus-snapshotter/issues/488
 
 ## Troubleshooting
 
+### Q: Can't start nydus image in k8s. Error: `failed to create snapshot: missing parent "k8s.io/2/sha256:******" bucket: not found`
+
+See the below Question.
+
 ### Q: Can't start nydus pod in K8s. Error: `failed to get reader from content store: content digest sha256:*** not found`
 
 A: In some environments, the containerd will discard unpacked layers in the content store. So when the pause container is started, it is found that the snapshotter is nydus and needs to be unpacked again, but the data cannot be found in the content store.
@@ -36,7 +40,9 @@ A: In some environments, the containerd will discard unpacked layers in the cont
   discard_unpacked_layers = false
 ```
 
-2. Or please refer to the following documents to deploy pods in k8s: https://github.com/containerd/nydus-snapshotter/blob/main/docs/run_nydus_in_kubernetes.md
+2. Try `ctr -n k8s.io content fetch $pause-image-name` on the node, the `$pause-image-name` is the k8s pause image you are using.
+
+This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter.
 
 ### Q: Can't start nydus pod in K8s. Error: `failed to find image ref of snapshot`
 
@@ -81,12 +87,6 @@ A: There may be a problem with the network accessing the registry.
 ### Q: Can't start nydus image. Error: `"invalid super flags 1b4"` or `Mount(MountFilesystem(Other("Rafs(FillSuperblock(Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" }))")))`
 
 A: Try nydus `>= v2.1.4`, the version fixed the nydusd error when running the images created by `nydusify/buildkit/acceld` using nydus-image `>= 2.2`, strongly recommend all users to upgrade.
-
-### Q: Can't start nydus image in k8s. Error: `failed to create snapshot: missing parent "k8s.io/2/sha256:******" bucket: not found`
-
-A: Try `ctr -n k8s.io content fetch $pause-image-name`, the `$pause-image-name` is the k8s pause image you are using.
-
-This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter.
 
 ### Q: Can't start nydus image. Error: `transport: Error while dialing dial unix /run/containerd-nydus/containerd-nydus-grpc.sock: connect: connection refused`
 
