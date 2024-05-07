@@ -42,7 +42,7 @@ A: In some environments, the containerd will discard unpacked layers in the cont
 
 2. Try `ctr -n k8s.io content fetch $pause-image-name` on the node, the `$pause-image-name` is the k8s pause image you are using.
 
-This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter.
+This case occurs after using the default snapshotter (usually overlay snapshotter) of containerd to pull OCI v1 images and then switching to nydus snapshotter, you can put the command in the snapshotter startup script.
 
 ### Q: Can't start nydus pod in K8s. Error: `failed to find image ref of snapshot`
 
